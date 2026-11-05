@@ -3,7 +3,7 @@ swagger: "2.0"
 info:
   description: "The Constant Contact, Inc. V3 public API, for building integrations\
     \ with Constant Contact, the leading small-business email marketing platform."
-  version: "3.0.210"
+  version: "3.0.212"
   title: "AppConnect V3"
   contact:
     name: "webservices@constantcontact.com"
@@ -577,6 +577,8 @@ paths:
       x-authorization-privileges:
       - "account:update"
       x-ctctmcp-allow: true
+  /account/brand_scans: {}
+  /account/brand_scans/{scan_id}: {}
   /activities:
     get:
       tags:
@@ -1387,14 +1389,6 @@ paths:
         - "contact_data"
       x-authorization-privileges:
       - "contacts:write"
-  /billing/transactions: {}
-  /billing/statement/email: {}
-  /billing/branding/logo: {}
-  /billing/add-ons/{service_id}/cancel: {}
-  /billing/plan: {}
-  /billing/add-ons: {}
-  /billing/prepayment-invoice/email: {}
-  /billing/next-payment: {}
   /events:
     get:
       tags:
@@ -4642,6 +4636,8 @@ paths:
       - "campaign:read"
       x-sdk-methodName: "getEmailCampaignXrefs"
       x-mcp-toolName: "getEmailXrefs"
+  /emails/branded_drafts: {}
+  /emails/branded_drafts/{draft_job_id}: {}
   /emails/activities/{campaign_activity_id}:
     get:
       tags:
@@ -5271,7 +5267,6 @@ paths:
       - "campaign:send"
       x-sdk-methodName: "deleteResendEmailCampaign"
       x-mcp-toolName: "deleteResendEmail"
-  /emails/experiments/html-to-cpe: {}
   /automations/workflows:
     get:
       tags:
@@ -5479,171 +5474,6 @@ paths:
       x-authorization-privileges:
       - "customer-journey:update"
       x-mcp-toolName: "updateAutomation"
-  /emails/activities/{campaign_activity_id}/abtest:
-    get:
-      tags:
-      - "Email Campaigns AB Tests"
-      summary: "GET A/B Test Details for an Email Campaign Activity"
-      description: "Use this method to get A/B test details for a primary email campaign\
-        \ activity, such as the alternate email subject line, the contact test percentage\
-        \ size, and the number of hours to wait to determine the winning subject line\
-        \ to use. Currently, A/B tests support subject line only."
-      operationId: "retrieveEmailCampaignABTestUsingGET"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
-      parameters:
-      - name: "campaign_activity_id"
-        in: "path"
-        description: "The unique ID for the primary email campaign activity."
-        required: true
-        type: "string"
-        x-example: "91569d46-00e4-4a4d-9a4c-d17d98740d04"
-      responses:
-        "200":
-          description: "Request successful."
-          schema:
-            $ref: "#/definitions/ABTestData"
-        "400":
-          description: "Bad request. Either the JSON was malformed or there was a\
-            \ data validation error."
-        "401":
-          description: "The Access Token used is invalid."
-        "403":
-          description: "Forbidden request. You lack the necessary scopes, you lack\
-            \ the necessary user privileges, or the application is deactivated."
-        "404":
-          description: "The requested resource was not found."
-        "409":
-          description: "Conflict. The resource you are creating or updating conflicts\
-            \ with an existing resource."
-        "429":
-          description: "Too many requests. You exceeded the request rate limit."
-        "500":
-          description: "There was a problem with our internal service."
-      security:
-      - oauth2_implicit:
-        - "campaign_data"
-      - oauth2_access_code:
-        - "campaign_data"
-      x-authorization-privileges:
-      - "campaign:read"
-      x-sdk-methodName: "getABTestEmailCampaign"
-      x-mcp-toolName: "retrieveABTestEmail"
-    post:
-      tags:
-      - "Email Campaigns AB Tests"
-      summary: "POST (Create) an A/B Test for an Email Campaign Activity"
-      description: "Use this method to create a new A/B test for a primary email campaign\
-        \ activity. You must specify an alternative subject line, the percentage of\
-        \ contact to use for the A/B test, and the number of hours to wait after the\
-        \ A/B test is sent before determining the winning subject line. To create\
-        \ an A/B test, the campaign must have a `current_status` of `DRAFT`. When\
-        \ you create an A/B test, the `type` changes from Newsletter (code= `10`)\
-        \ to A/B Test (code= `57`)."
-      operationId: "createEmailCampaignABTestUsingPOST"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
-      parameters:
-      - name: "campaign_activity_id"
-        in: "path"
-        description: "The unique ID for the primary email campaign activity."
-        required: true
-        type: "string"
-        x-example: "91569d46-00e4-4a4d-9a4c-d17d98740d04"
-      - in: "body"
-        name: "abtest"
-        description: "Specify the `alternative_subject` line, `test_size` percentage\
-          \ of contacts (value must from `5` to `50` inclusively), and the `winner_wait_duration`\
-          \ (value must be `6`, `12`, `24`, or `48` hours)."
-        required: true
-        schema:
-          $ref: "#/definitions/ABTestData"
-      responses:
-        "201":
-          description: "Request successful."
-          schema:
-            $ref: "#/definitions/ABTestData"
-        "400":
-          description: "Bad request. Either the JSON was malformed or there was a\
-            \ data validation error."
-        "401":
-          description: "The Access Token used is invalid."
-        "403":
-          description: "Forbidden request. You lack the necessary scopes, you lack\
-            \ the necessary user privileges, or the application is deactivated."
-        "404":
-          description: "The requested resource was not found."
-        "409":
-          description: "Conflict. The resource you are creating or updating conflicts\
-            \ with an existing resource."
-        "429":
-          description: "Too many requests. You exceeded the request rate limit."
-        "500":
-          description: "There was a problem with our internal service."
-      security:
-      - oauth2_implicit:
-        - "campaign_data"
-      - oauth2_access_code:
-        - "campaign_data"
-      x-authorization-privileges:
-      - "campaign:write"
-      x-sdk-methodName: "createABTestEmailCampaign"
-      x-mcp-toolName: "createABTestEmail"
-    delete:
-      tags:
-      - "Email Campaigns AB Tests"
-      summary: "DELETE an A/B Test for an Email Campaign Activity"
-      description: "Deletes an A/B Test on an primary email campaign activity. You\
-        \ can only delete A/B tests that have a `current_status` of `Draft`. Deleting\
-        \ an A/B tests reverts the email campaign activity `type` from A/B Test (code=\
-        \ `57`) back to NewsLetter (code= `10`). Constant Contact uses the original\
-        \ subject line, rather than the alternate A/B test subject line, when an A/B\
-        \ test is deleted."
-      operationId: "deleteEmailCampaignABTestUsingDELETE"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
-      parameters:
-      - name: "campaign_activity_id"
-        in: "path"
-        description: "The unique ID for the primary email campaign activity."
-        required: true
-        type: "string"
-        x-example: "91569d46-00e4-4a4d-9a4c-d17d98740d04"
-      responses:
-        "204":
-          description: "A/B test successfully deleted."
-        "400":
-          description: "Bad request. Either the JSON was malformed or there was a\
-            \ data validation error."
-        "401":
-          description: "The Access Token used is invalid."
-        "403":
-          description: "Forbidden request. You lack the necessary scopes, you lack\
-            \ the necessary user privileges, or the application is deactivated."
-        "404":
-          description: "The requested resource was not found."
-        "409":
-          description: "Conflict. The resource you are creating or updating conflicts\
-            \ with an existing resource."
-        "429":
-          description: "Too many requests. You exceeded the request rate limit."
-        "500":
-          description: "There was a problem with our internal service."
-      security:
-      - oauth2_implicit:
-        - "campaign_data"
-      - oauth2_access_code:
-        - "campaign_data"
-      x-authorization-privileges:
-      - "campaign:write"
-      x-sdk-methodName: "deleteABTestEmailCampaign"
-      x-mcp-toolName: "deleteABtestEmail"
   /reports/contact_reports/{contact_id}/activity_details:
     get:
       tags:
@@ -6512,10 +6342,6 @@ paths:
       x-authorization-privileges:
       - "ui:campaign:metrics"
       x-mcp-toolName: "getEmailPerformanceStats"
-  /reports/email_reports/insights: {}
-  /reports/email_reports/suggested_send_times: {}
-  /reports/email_reports/{campaign_activity_id}/email_link_stats: {}
-  /reports/email_reports/{campaign_activity_id}/email_link_tag_stats: {}
   /reports/summary_reports/email_campaign_summaries:
     get:
       tags:

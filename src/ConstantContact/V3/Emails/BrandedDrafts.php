@@ -2,12 +2,12 @@
 
 // Generated file. Do not edit by hand. Use update.php in project root.
 
-namespace PHPFUI\ConstantContact\V3\Billing\Branding;
+namespace PHPFUI\ConstantContact\V3\Emails;
 
-class Logo extends \PHPFUI\ConstantContact\Base
+class BrandedDrafts extends \PHPFUI\ConstantContact\Base
 	{
 	public function __construct(\PHPFUI\ConstantContact\Client $client)
 		{
-		parent::__construct($client, '/v3/billing/branding/logo');
+		parent::__construct($client, '/v3/emails/branded_drafts');
 		}
 	}
