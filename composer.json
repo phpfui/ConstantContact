@@ -12,7 +12,7 @@
         }
     ],
     "require": {
-        "php": ">=8.0 <8.6",
+        "php": ">=8.0 <8.7",
         "guzzlehttp/guzzle": "^7.3|^8.0",
         "spatie/guzzle-rate-limiter-middleware": "^2.0|^3.0"
     },
