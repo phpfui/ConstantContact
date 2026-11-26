@@ -568,6 +568,7 @@ class ~class~ extends {$this->definitionNamespace}\Base
 			$ucMethod = \ucfirst($method);
 			$enums = [];
 			$csv = [];
+			$multiFormat = [];
 			$parameters = [];
 			$passedParameters = [];
 			$docblock = '';
@@ -607,6 +608,11 @@ class ~class~ extends {$this->definitionNamespace}\Base
 					$csv[$name] = true;
 					}
 
+				if (isset($parameter['collectionFormat']) && 'multi' == $parameter['collectionFormat'])
+					{
+					$multiFormat[$name] = true;
+					}
+
 				$description = $parameter['description'] ?? '';
 				$passedParameters[] = "{$dollar}{$name}";
 				$docblock .= "\n\t * @param {$type} {$dollar}{$name} {$description}";
@@ -642,7 +648,26 @@ METHOD;
 				$array = "['" . \implode("', '", $values) . "']";
 				$var = '$' . $name;
 
-				if (isset($csv[$name]))
+				if (isset($multiFormat[$name]))
+					{
+					$code .= <<<CODE
+
+		if (null !== {$var})
+			{
+			{$dollar}validValues = {$array};
+
+			foreach ({$dollar}{$name} as {$dollar}part)
+				{
+				if (! \\in_array(\\trim({$dollar}part), {$dollar}validValues))
+					{
+					throw new \PHPFUI\ConstantContact\Exception\InvalidValue("Parameter {$name} containing value '{{$dollar}part}' is not one of (" . \implode(', ', {$dollar}validValues) . ') in ' . __METHOD__);
+					}
+				}
+			}
+
+CODE;
+					}
+				elseif (isset($csv[$name]))
 					{
 					$code .= <<<CODE
 
