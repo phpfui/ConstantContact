@@ -33,9 +33,12 @@ class Profiles extends \PHPFUI\ConstantContact\Base
 			{
 			$validValues = ['accessible'];
 
-			if (! \in_array($include, $validValues))
+			foreach ($include as $part)
 				{
-				throw new \PHPFUI\ConstantContact\Exception\InvalidValue("Parameter include with value '{$include}' is not one of (" . \implode(', ', $validValues) . ') in ' . __METHOD__);
+				if (! \in_array(\trim($part), $validValues))
+					{
+					throw new \PHPFUI\ConstantContact\Exception\InvalidValue("Parameter include containing value '{$part}' is not one of (" . \implode(', ', $validValues) . ') in ' . __METHOD__);
+					}
 				}
 			}
 
